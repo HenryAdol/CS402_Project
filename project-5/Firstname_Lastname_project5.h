@@ -13,6 +13,11 @@ struct TreeNode {
     TreeNode* right_child;
 };
 
+struct Edge {
+    int u;
+    int v;
+};
+
 
 inline float latency(TreeNode* v) {
     if(v == nullptr) return 0.0;
