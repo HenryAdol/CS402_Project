@@ -13,7 +13,6 @@ struct TreeNode {
     TreeNode* right_child;
 };
 
-// undirected edge between nodes u and v
 struct Edge {
     int u;
     int v;
