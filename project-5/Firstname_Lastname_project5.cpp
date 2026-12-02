@@ -61,7 +61,7 @@ using namespace std;
  * Your objective is to illuminate all nodes in the graph such that the cost
  * of the placed light towers is minimized. 
  *
- * The output of your solution will be a pair<int, vector<Node>>. The first
+ * The output of your solution will be a pair<int, vector<int>>. The first
  * element of the pair is the cost of the 
  *
  * Assumptions
@@ -71,7 +71,7 @@ using namespace std;
  *      - vector<Edge>& edges: list of edges in the graph.
  *      - vector<int>& costs: vector of costs such that node i has cost 
  *        costs[i].
- *  - The function outputs a pair of type <int, vector<Node>> with the
+ *  - The function outputs a pair of type <int, vector<int>> with the
  *    following properties:
  *      - pair.first is an integer representing the minimum computed cost
  *      - pair.second is a vector of integers representing the ids of each
