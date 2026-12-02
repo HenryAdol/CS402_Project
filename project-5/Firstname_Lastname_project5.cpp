@@ -23,7 +23,7 @@ using namespace std;
  *   grading). These functions will be specified.
  *
  * - You are allowed to add helper functions. Be sure to add the appropriate
- *   function prototypes in "Fistname_Lastname_project3.h."
+ *   function prototypes in "Firstname_Lastname_project5.h."
  *
  * - If you are working in a group, please modify the comments directly below.
  *   
