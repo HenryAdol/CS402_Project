@@ -20,7 +20,7 @@ int main() {
     std::vector<Edge> e2 = { Edge(0,1) };
     std::vector<int> c2 = {1, 2};
 
-    int n3 = 2;
+    int n3 = 3;
     std::vector<Edge> e3 = { Edge(0,1), Edge(0,2) };
     std::vector<int> c3 = {50, 2, 3};
 

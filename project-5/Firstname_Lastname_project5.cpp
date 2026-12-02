@@ -23,7 +23,7 @@ using namespace std;
  *   grading). These functions will be specified.
  *
  * - You are allowed to add helper functions. Be sure to add the appropriate
- *   function prototypes in "Fistname_Lastname_project3.h."
+ *   function prototypes in "Firstname_Lastname_project5.h."
  *
  * - If you are working in a group, please modify the comments directly below.
  *   
@@ -61,7 +61,7 @@ using namespace std;
  * Your objective is to illuminate all nodes in the graph such that the cost
  * of the placed light towers is minimized. 
  *
- * The output of your solution will be a pair<int, vector<Node>>. The first
+ * The output of your solution will be a pair<int, vector<int>>. The first
  * element of the pair is the cost of the 
  *
  * Assumptions
@@ -71,7 +71,7 @@ using namespace std;
  *      - vector<Edge>& edges: list of edges in the graph.
  *      - vector<int>& costs: vector of costs such that node i has cost 
  *        costs[i].
- *  - The function outputs a pair of type <int, vector<Node>> with the
+ *  - The function outputs a pair of type <int, vector<int>> with the
  *    following properties:
  *      - pair.first is an integer representing the minimum computed cost
  *      - pair.second is a vector of integers representing the ids of each
@@ -244,7 +244,7 @@ vector<pair<unsigned int,string>> smallest_subset_sum(unsigned int n, unsigned i
  * To get started:
  * - Assume TreeNode* r is the root of the entire tree
  * - For a node v and number of upgrades k, let OPT[v->id, k] be the minimum
- *   achievable latency of the *subtree* rooted at v with at most x nodes in
+ *   achievable latency of the *subtree* rooted at v with at most k nodes in
  *   this subtree being upgrades
  *      - So OPT[r->id, upgrade_budget] is your overall answer
  * 
