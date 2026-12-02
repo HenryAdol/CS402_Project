@@ -244,7 +244,7 @@ vector<pair<unsigned int,string>> smallest_subset_sum(unsigned int n, unsigned i
  * To get started:
  * - Assume TreeNode* r is the root of the entire tree
  * - For a node v and number of upgrades k, let OPT[v->id, k] be the minimum
- *   achievable latency of the *subtree* rooted at v with at most x nodes in
+ *   achievable latency of the *subtree* rooted at v with at most k nodes in
  *   this subtree being upgrades
  *      - So OPT[r->id, upgrade_budget] is your overall answer
  * 
