@@ -454,8 +454,56 @@ vector<pair<unsigned int,string>> smallest_subset_sum(unsigned int n, unsigned i
  *  between myself and my two substrees".
  *
  */
+
+vector<double> tree_optimization_helper(TreeNode* v, vector<double>& node_upgrade, int budget) {
+
+    // Empty tree 
+    if (v == nullptr) {
+        return vector<double>{0.0};
+    }
+
+    vector<double> left = tree_optimization_helper(v->left_child, node_upgrade, budget);
+    vector<double> right = tree_optimization_helper(v->right_child, node_upgrade, budget);
+
+    // We can't use more upgrades than nodes in this subtree
+    int left_max = (int)left.size() - 1;
+    int right_max = (int)right.size() - 1;
+    int m = std::min(budget, left_max + right_max + 1);
+
+    vector<double> result(m + 1, 1e18);
+
+
+    for (int a = 0; a <= left_max; a++) {
+        for (int b = 0; b <= right_max; b++) {
+            // We wait on the slower child
+            double slowest = std::max(left[a], right[b]);
+
+            // If we don't upgrade v, then use a + b upgrades
+            if (a + b <= m) {
+                result[a + b] = std::min(result[a + b], slowest + v->delay);
+            }
+
+            // If we upgrade v, it costs 1 extra upgrade
+            if (a + b + 1 <= m) {
+                result[a + b + 1] = std::min(result[a + b + 1], slowest + node_upgrade[v->id]);
+            }
+        }
+    }
+
+    // "At most k" means we can have even more upgrades
+    for (int k = 1; k <= m; k++) {
+        result[k] = std::min(result[k], result[k - 1]);
+    }
+
+    return result;
+}
+
 double tree_optimization(int n, TreeNode* root, vector<double>& node_upgrade, unsigned int upgrade_budget) {
     // Your code here!
+    vector<double> result = tree_optimization_helper(root, node_upgrade, (int)upgrade_budget);
+
+    // The last spot is the most upgrades we can use, which is the best answer
+    return result.back();
 }
 
 int main() {

@@ -4,9 +4,9 @@ TestCase                                Result
 ================================================================
 light-post.cpp                          25/25
 smallest-subset-sum.cpp                 25/25
-tree-optimization.cpp                   1.47/25
+tree-optimization.cpp                   25/25
 ================================================================
-Result: 51/75
+Result: 75/75
 
 Key:
 	Failed to Compile: Your submission did not compile due to a syntax or naming error
