@@ -3,7 +3,7 @@
 
 
 // be sure to change FIRSTNAME and LASTNAME with your own first and last name
-#include "Firstname_Lastname_project5.h"
+#include "Henry_Chen_project5.h"
 
 using namespace std;
 
