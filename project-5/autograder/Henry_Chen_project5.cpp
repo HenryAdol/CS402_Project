@@ -343,6 +343,52 @@ pair<int, vector<int>> light_post_problem(int n, const vector<Edge>& edges, cons
 
 // Do not modify this function signature
 vector<pair<unsigned int,string>> smallest_subset_sum(unsigned int n, unsigned int t, const vector<pair<unsigned int, string>>& values) {
+    const int INF = 1000000000;
+
+    // M[i][j] is the fewest items we need to make sum j 
+    vector<vector<int>> M(n + 1, vector<int>(t + 1, INF));
+
+    // Base case
+    M[n][0] = 0;
+
+    // Fill the table from the last item up to the first
+    for (int i = (int)n - 1; i >= 0; i--) {
+        for (unsigned int j = 0; j <= t; j++) {
+            // Skip item i
+            M[i][j] = M[i + 1][j];
+
+            // Take item i only if it fits
+            if (j >= values[i].first && M[i + 1][j - values[i].first] != INF) {
+                M[i][j] = std::min(M[i][j], M[i + 1][j - values[i].first] + 1);
+            }
+        }
+    }
+
+    vector<pair<unsigned int,string>> result = {};
+
+    // If we don't have a way to make t
+    if (M[0][t] == INF) {
+        return result;
+    }
+
+    // Start from item 0 and rebuild the subset
+    unsigned int remaining = t;
+    for (unsigned int i = 0; i < n; i++) {
+        if (remaining == 0) {
+            break;
+        }
+
+        // Take item i if it still keeps us at the smallest size
+        if (values[i].first <= remaining &&
+            M[i + 1][remaining - values[i].first] != INF &&
+            M[i + 1][remaining - values[i].first] + 1 == M[i][remaining]) {
+
+            result.push_back(values[i]);
+            remaining -= values[i].first;
+        }
+    }
+
+    return result;
 }
 
 /* Tree Optimization (Trees + Dynamic Programming)
